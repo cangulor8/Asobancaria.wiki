@@ -6,7 +6,7 @@ Para utilizar el lector de archivos de asobancaria 2001, simplemente llamas al m
 
 #El metodo devuelve:
 
-##Encabezado Archivo
+##Encabezado Archivo (RecaudoEncabezadoArchivo.cs)
     [FieldFixedLength(2)]
     public int TipoRegistro;
 
@@ -38,3 +38,20 @@ Para utilizar el lector de archivos de asobancaria 2001, simplemente llamas al m
     [FieldOptional]
     public string Reservado;
 
+##Encabezado del lote (RecaudoEncabezadoLote.cs)
+     [FieldFixedLength(2)]
+     private int _tipoRegistro;
+     public int TipoRegistro=> _tipoRegistro;
+
+     [FieldFixedLength(13)]
+     private string _codigoDelServicioRecaudado;
+     public string CodigoDelServicioRecaudado=> _codigoDelServicioRecaudado;
+
+     [FieldFixedLength(4)]
+     private int _numeroDeLote;
+     public int NumeroDeLote=> _numeroDeLote;
+
+     [FieldFixedLength(143)]
+     [FieldOptional]
+     private string _reservado;
+     public string Reservado=> _reservado;
